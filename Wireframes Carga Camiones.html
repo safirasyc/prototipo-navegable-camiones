@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Safira · Wireframes Carga de Camiones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Architects+Daughter&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #ecebe5; font-family: "Architects Daughter", "Caveat", cursive; color: #1a1a1a; }
+  *, *::before, *::after { box-sizing: border-box; }
+  #root { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="sketch-primitives.jsx"></script>
+<script type="text/babel" src="variation-a.jsx"></script>
+<script type="text/babel" src="variation-b.jsx"></script>
+<script type="text/babel" src="variation-c.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "#E3632C",
+  "showAnnotations": true
+}/*EDITMODE-END*/;
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const accent = tweaks.accent;
+
+  // Inject CSS to optionally hide handwritten annotations
+  React.useEffect(() => {
+    const id = "anno-toggle";
+    let el = document.getElementById(id);
+    if (!el) { el = document.createElement("style"); el.id = id; document.head.appendChild(el); }
+    el.textContent = tweaks.showAnnotations ? "" : "[data-anno]{display:none!important;}";
+  }, [tweaks.showAnnotations]);
+
+  return (
+    <>
+      <DesignCanvas>
+        <DCSection id="intro" title="Wireframes · MVP carga de camiones">
+          <DCArtboard id="intro-card" label="Lectura del brief" width={880} height={540}>
+            <Intro accent={accent} />
+          </DCArtboard>
+        </DCSection>
+        <DCSection id="var-a" title="A · Conservadora — Wizard paso a paso">
+          <DCArtboard id="a1" label="1. Productos" width={1280} height={800}>
+            <VarA_Productos accent={accent} />
+          </DCArtboard>
+          <DCArtboard id="a2" label="2. Camión" width={1280} height={800}>
+            <VarA_Camion accent={accent} />
+          </DCArtboard>
+          <DCArtboard id="a3" label="3. Resultado" width={1280} height={800}>
+            <VarA_Resultado accent={accent} />
+          </DCArtboard>
+          <DCArtboard id="a4" label="4. Render 3D" width={1280} height={800}>
+            <VarA_Render accent={accent} />
+          </DCArtboard>
+          <DCArtboard id="a5" label="5. Paso a paso" width={1280} height={800}>
+            <VarA_Pasos accent={accent} />
+          </DCArtboard>
+        </DCSection>
+        <DCSection id="var-b" title="B · Equilibrada — Cockpit de una sola pantalla">
+          <DCArtboard id="b1" label="Cockpit completo (todo a la vista)" width={1440} height={860}>
+            <VarB_Cockpit accent={accent} />
+          </DCArtboard>
+        </DCSection>
+        <DCSection id="var-c" title="C · Audaz — Command center + timeline">
+          <DCArtboard id="c1" label="Dashboard supervisor (desktop)" width={1440} height={900}>
+            <VarC_Dashboard accent={accent} />
+          </DCArtboard>
+          <DCArtboard id="c2" label="Vista operario (mobile)" width={380} height={760}>
+            <VarC_Mobile accent={accent} />
+          </DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+      <TweaksPanel title="Tweaks">
+        <TweakSection title="Acento de marca">
+          <TweakRadio
+            value={tweaks.accent}
+            onChange={(v) => setTweak("accent", v)}
+            options={[
+              { value: "#E3632C", label: "Naranja" },
+              { value: "#AF1D16", label: "Rojo" },
+              { value: "#F79320", label: "Amarillo" },
+            ]}
+          />
+        </TweakSection>
+        <TweakSection title="Visualización">
+          <TweakToggle
+            label="Mostrar anotaciones a mano"
+            value={tweaks.showAnnotations}
+            onChange={(v) => setTweak("showAnnotations", v)}
+          />
+        </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+}
+
+function Intro({ accent }) {
+  return (
+    <div style={{ padding: "44px 56px", height: "100%", background: PAPER, display: "flex", flexDirection: "column", gap: 18, position: "relative", overflow: "hidden" }}>
+      <Hex size={220} color={accent} fill={accent + "11"} strokeWidth={2} style={{ position: "absolute", right: -50, top: -40, opacity: 0.6 }} />
+      <Hex size={120} color={accent} fill={accent + "22"} strokeWidth={2} style={{ position: "absolute", right: 120, bottom: -30, opacity: 0.5 }} />
+      <SafiraLogo size={36} accent={accent} />
+      <div style={{ marginTop: 8 }}>
+        <span style={{ fontFamily: '"Caveat", cursive', fontSize: 56, fontWeight: 700, lineHeight: 1 }}>MVP · carga de camiones</span>
+      </div>
+      <Hand size={18} color={MUTED}>Wireframes lo-fi para explorar la dirección antes de comprometernos a mid/hi-fi.</Hand>
+
+      <div style={{ marginTop: 14, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18, position: "relative", zIndex: 1 }}>
+        {[
+          { t: "A · Conservadora", d: "Wizard clásico, 1 paso por pantalla. Bajo riesgo, fácil de aprender. Ideal si el operario hace la carga sin supervisor." },
+          { t: "B · Equilibrada", d: "Cockpit de una pantalla con paneles. Densa pero todo a la vista. Productividad alta para supervisores." },
+          { t: "C · Audaz", d: "Command center con sidebar oscuro, métricas grandes, timeline horizontal del paso a paso. Vista mobile para el operario." },
+        ].map((c, i) => (
+          <WobblyBox key={i} color={INK} fill="#fff" radius={6} style={{ padding: "16px 18px" }}>
+            <Hand size={18} weight={700}>{c.t}</Hand>
+            <div style={{ marginTop: 6 }}><Hand size={13} color={MUTED}>{c.d}</Hand></div>
+          </WobblyBox>
+        ))}
+      </div>
+
+      <WobblyBox color={accent} fill={accent + "0d"} radius={6} dashed style={{ padding: "14px 18px", marginTop: 10 }}>
+        <Hand size={14}>
+          <strong>Sistema de marca aplicado:</strong> tipos Caveat (handwritten Safira-feel) + Architects Daughter + JetBrains Mono.
+          Acento naranja {accent} (toggleable). Hexágono presente como motivo sutil. Fondos sobrios para que naranjas brillen solo en CTAs y momentos clave.
+        </Hand>
+      </WobblyBox>
+
+      <Annotation style={{ position: "absolute", bottom: 24, right: 36, transform: "rotate(-3deg)" }} data-anno>
+        ↓ scrolleá hacia abajo para ver las 3 variaciones
+      </Annotation>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+Vamos a diseñar el MVP de una herramienta web.
+
+La herramienta lo que va a hacer es decirle a los operarios de un depósito encargados de cargar el camión: cómo es que deben hacerlo.
+
+Para eso la herramienta va a tener cargados productos con:
+medidas (x, y, z)
+peso
+si se puede apilar
+si se puede rotar y en que ejes
+entre otra información relevante
+
+luego se le va a decir a la herramienta qué productos son los que hay que llevar y en qué cantidades
+
+luego se le va a decir a la herramienta que camión se va a usar. para esto van a estar cargados los camiones típicos que se encuentran hoy en el mercado
+
+la herramienta luego dirá si entran o no todos los productos y si lo que conviene hacer es optimizar por volumen o por peso
+
+luego mostrará un render 3d de como debe ser cargado el camión
+
+también mostrará un paso a paso de como debe ser cargado el camión
+
+los colores del sistema deben seguir lo descripto en el manual de marca que te comparto. 
+
+también te comparto el manual de uso de un sistema competencia para que lo analices y veas bien lo que estamos buscando.
+
+recordá que esto es un MVP, primero veamos algunos mockups de modelo sin complicaciones ni lógicas muy específicas, quiero ver como quedaría el siguiente ejemplo:
+
+Usuario elige qué productos hay que cargar
+Usuario elige qué camión se va a utilizar
+El sistema devuelve la respuesta a si entra todo o no y qué es mejor optimizar si el volumen o el espacio
+
+El sistema luego entrega un render 3d de como quedaría el camión
+El sistema también genera un paso a paso de como cargar el camión

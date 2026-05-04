@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Safira · Wireframes Carga de Camiones (Print)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Architects+Daughter&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #ecebe5; font-family: "Architects Daughter", "Caveat", cursive; color: #1a1a1a; }
+  *, *::before, *::after { box-sizing: border-box; }
+
+  .page {
+    width: 100%;
+    background: #fafaf7;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: hidden;
+    position: relative;
+  }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+
+  .page-header {
+    padding: 14px 24px 10px;
+    border-bottom: 1.5px dashed #d8d6d0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    background: #fafaf7;
+  }
+  .page-header .section {
+    font-family: "Caveat", cursive;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .page-header .label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: #8a8a85;
+    letter-spacing: 0.5px;
+  }
+
+  .artboard-wrap {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 16px;
+    background: #ecebe5;
+  }
+  .artboard {
+    background: #fafaf7;
+    box-shadow: 0 1px 0 #00000010;
+    transform-origin: top left;
+    flex-shrink: 0;
+  }
+
+  @page { size: landscape; margin: 0.4cm; }
+  @media print {
+    html, body { background: white; }
+    .page { background: white; box-shadow: none; }
+    .artboard-wrap { background: white; padding: 0; }
+    .artboard { box-shadow: none; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="sketch-primitives.jsx"></script>
+<script type="text/babel" src="variation-a.jsx"></script>
+<script type="text/babel" src="variation-b.jsx"></script>
+<script type="text/babel" src="variation-c.jsx"></script>
+
+<script type="text/babel">
+const accent = "#E3632C";
+
+// Intro artboard inlined (was defined in main file)
+function Intro({ accent }) {
+  return (
+    <div style={{ padding: "44px 56px", height: "100%", background: PAPER, display: "flex", flexDirection: "column", gap: 18, position: "relative", overflow: "hidden" }}>
+      <Hex size={220} color={accent} fill={accent + "11"} strokeWidth={2} style={{ position: "absolute", right: -50, top: -40, opacity: 0.6 }} />
+      <Hex size={120} color={accent} fill={accent + "22"} strokeWidth={2} style={{ position: "absolute", right: 120, bottom: -30, opacity: 0.5 }} />
+      <SafiraLogo size={36} accent={accent} />
+      <div style={{ marginTop: 8 }}>
+        <span style={{ fontFamily: '"Caveat", cursive', fontSize: 56, fontWeight: 700, lineHeight: 1 }}>MVP · carga de camiones</span>
+      </div>
+      <Hand size={18} color={MUTED}>Wireframes lo-fi para explorar la dirección antes de comprometernos a mid/hi-fi.</Hand>
+      <div style={{ marginTop: 14, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18, position: "relative", zIndex: 1 }}>
+        {[
+          { t: "A · Conservadora", d: "Wizard clásico, 1 paso por pantalla. Bajo riesgo, fácil de aprender. Ideal si el operario hace la carga sin supervisor." },
+          { t: "B · Equilibrada", d: "Cockpit de una pantalla con paneles. Densa pero todo a la vista. Productividad alta para supervisores." },
+          { t: "C · Audaz", d: "Command center con sidebar oscuro, métricas grandes, timeline horizontal del paso a paso. Vista mobile para el operario." },
+        ].map((c, i) => (
+          <WobblyBox key={i} color={INK} fill="#fff" radius={6} style={{ padding: "16px 18px" }}>
+            <Hand size={18} weight={700}>{c.t}</Hand>
+            <div style={{ marginTop: 6 }}><Hand size={13} color={MUTED}>{c.d}</Hand></div>
+          </WobblyBox>
+        ))}
+      </div>
+      <WobblyBox color={accent} fill={accent + "0d"} radius={6} dashed style={{ padding: "14px 18px", marginTop: 10 }}>
+        <Hand size={14}>
+          <strong>Sistema de marca aplicado:</strong> tipos Caveat (handwritten Safira-feel) + Architects Daughter + JetBrains Mono.
+          Acento naranja {accent} (toggleable). Hexágono presente como motivo sutil. Fondos sobrios para que naranjas brillen solo en CTAs y momentos clave.
+        </Hand>
+      </WobblyBox>
+    </div>
+  );
+}
+
+const PAGES = [
+  { section: "Intro", label: "Lectura del brief", w: 880, h: 540, render: () => <Intro accent={accent} /> },
+  { section: "A · Conservadora — Wizard", label: "1. Productos", w: 1280, h: 800, render: () => <VarA_Productos accent={accent} /> },
+  { section: "A · Conservadora — Wizard", label: "2. Camión", w: 1280, h: 800, render: () => <VarA_Camion accent={accent} /> },
+  { section: "A · Conservadora — Wizard", label: "3. Resultado", w: 1280, h: 800, render: () => <VarA_Resultado accent={accent} /> },
+  { section: "A · Conservadora — Wizard", label: "4. Render 3D", w: 1280, h: 800, render: () => <VarA_Render accent={accent} /> },
+  { section: "A · Conservadora — Wizard", label: "5. Paso a paso", w: 1280, h: 800, render: () => <VarA_Pasos accent={accent} /> },
+  { section: "B · Equilibrada — Cockpit", label: "Cockpit completo", w: 1440, h: 860, render: () => <VarB_Cockpit accent={accent} /> },
+  { section: "C · Audaz — Command center", label: "Dashboard desktop", w: 1440, h: 900, render: () => <VarC_Dashboard accent={accent} /> },
+  { section: "C · Audaz — Command center", label: "Vista operario (mobile)", w: 380, h: 760, render: () => <VarC_Mobile accent={accent} /> },
+];
+
+// Landscape A4 ish: 11.69 x 8.27 in @ 96dpi roughly = 1122 x 794 minus margins.
+// We'll fit each artboard inside a target page area of ~1080 x 720 css px.
+const PAGE_W = 1080;
+const PAGE_H = 720;
+
+function PrintPage({ page }) {
+  const isMobile = page.w < 600;
+  // Calculate scale to fit within page area
+  const targetW = isMobile ? PAGE_H * (page.w / page.h) : PAGE_W;
+  const targetH = isMobile ? PAGE_H : PAGE_H;
+  const scale = Math.min(targetW / page.w, targetH / page.h);
+  const scaledW = page.w * scale;
+  const scaledH = page.h * scale;
+
+  return (
+    <div className="page" style={{ width: PAGE_W + 32, minHeight: PAGE_H + 60 }}>
+      <div className="page-header">
+        <div className="section">{page.section}</div>
+        <div className="label">{page.label.toUpperCase()} · {page.w} × {page.h}</div>
+      </div>
+      <div className="artboard-wrap" style={{ minHeight: PAGE_H }}>
+        <div style={{ width: scaledW, height: scaledH, position: "relative" }}>
+          <div className="artboard" style={{ width: page.w, height: page.h, transform: `scale(${scale})` }}>
+            {page.render()}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PrintApp() {
+  return (
+    <>
+      {PAGES.map((p, i) => <PrintPage key={i} page={p} />)}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<PrintApp />);
+
+// Auto-print after fonts and JSX are ready
+(async () => {
+  try { await document.fonts.ready; } catch(e) {}
+  setTimeout(() => { window.print(); }, 800);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Safira · Flujo desktop paso a paso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baumans&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #ecebe5; font-family: "Montserrat", sans-serif; color: #161412; }
+  *, *::before, *::after { box-sizing: border-box; }
+  #root { width: 100%; height: 100%; }
+  button { font-family: inherit; }
+  input { font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="midfi-primitives.jsx"></script>
+<script type="text/babel" src="midfi-flow-shell.jsx"></script>
+<script type="text/babel" src="midfi-flow-step1.jsx"></script>
+<script type="text/babel" src="midfi-flow-step2.jsx"></script>
+<script type="text/babel" src="midfi-flow-step3.jsx"></script>
+<script type="text/babel" src="midfi-flow-step4.jsx"></script>
+<script type="text/babel" src="midfi-flow-step5.jsx"></script>
+<script type="text/babel" src="midfi-flow-states.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "lang": "es"
+}/*EDITMODE-END*/;
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const accent = MF.orange;
+
+  return (
+    <>
+      <DesignCanvas>
+        <DCSection id="paso-1" title="Paso 1 · Productos">
+          <DCArtboard id="step-1" label="Productos a cargar (1440×900)" width={1440} height={900}>
+            <MF_FlowStep1 accent={accent} lang={tweaks.lang} />
+          </DCArtboard>
+        </DCSection>
+        <DCSection id="paso-2" title="Paso 2 · Camión">
+          <DCArtboard id="step-2" label="Selección de camión (1440×900)" width={1440} height={900}>
+            <MF_FlowStep2 accent={accent} lang={tweaks.lang} />
+          </DCArtboard>
+        </DCSection>
+        <DCSection id="paso-3" title="Paso 3 · Resultado">
+          <DCArtboard id="step-3" label="Resultado del plan (1440×900)" width={1440} height={900}>
+            <MF_FlowStep3 accent={accent} lang={tweaks.lang} />
+          </DCArtboard>
+        </DCSection>
+        <DCSection id="paso-4" title="Paso 4 · Render 3D">
+          <DCArtboard id="step-4" label="Render 3D del camión cargado (1440×900)" width={1440} height={900}>
+            <MF_FlowStep4 accent={accent} lang={tweaks.lang} />
+          </DCArtboard>
+        </DCSection>
+        <DCSection id="paso-5" title="Paso 5 · Carga">
+          <DCArtboard id="step-5" label="Despacho final (1440×900)" width={1440} height={900}>
+            <MF_FlowStep5 accent={accent} lang={tweaks.lang} />
+          </DCArtboard>
+        </DCSection>
+        <DCSection id="paso-3-alt" title="Paso 3 · Alternativo · No entra todo">
+          <DCArtboard id="step-3-overflow" label="Resultado overflow (1440×900)" width={1440} height={900}>
+            <MF_FlowStep3Overflow accent={accent} lang={tweaks.lang} />
+          </DCArtboard>
+        </DCSection>
+        <DCSection id="paso-5-alt" title="Paso 5 · Estados alternativos">
+          <DCArtboard id="step-5-loading" label="Cargando en vivo (1440×900)" width={1440} height={900}>
+            <MF_FlowStep5Loading accent={accent} lang={tweaks.lang} />
+          </DCArtboard>
+          <DCArtboard id="step-5-done" label="Despacho completado (1440×900)" width={1440} height={900}>
+            <MF_FlowStep5Done accent={accent} lang={tweaks.lang} />
+          </DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+      <TweaksPanel title="Tweaks">
+        <TweakSection title="Idioma">
+          <TweakRadio
+            value={tweaks.lang}
+            onChange={(v) => setTweak("lang", v)}
+            options={[
+              { value: "es", label: "ES" },
+              { value: "en", label: "EN" },
+            ]}
+          />
+        </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Safira · Prototipo navegable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baumans&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #ecebe5; font-family: "Montserrat", sans-serif; color: #161412; }
+  *, *::before, *::after { box-sizing: border-box; }
+  #root { width: 100%; height: 100%; }
+  button { font-family: inherit; }
+  input { font-family: inherit; }
+  .stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #1a1814; }
+  .frame { width: 1440px; height: 900px; background: #fafaf6; box-shadow: 0 30px 80px rgba(0,0,0,0.45); transform-origin: center center; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="midfi-primitives.jsx"></script>
+<script type="text/babel" src="midfi-flow-shell.jsx"></script>
+<script type="text/babel" src="midfi-flow-step1.jsx"></script>
+<script type="text/babel" src="midfi-flow-step2.jsx"></script>
+<script type="text/babel" src="midfi-flow-step3.jsx"></script>
+<script type="text/babel" src="midfi-flow-step4.jsx"></script>
+<script type="text/babel" src="midfi-flow-step5.jsx"></script>
+<script type="text/babel" src="midfi-flow-states.jsx"></script>
+<script type="text/babel" src="midfi-products-drawer.jsx"></script>
+<script type="text/babel" src="midfi-share-modal.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "lang": "es",
+  "step3State": "overflow",
+  "step5State": "ready"
+}/*EDITMODE-END*/;
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const [step, setStep] = React.useState(1);
+  const [scale, setScale] = React.useState(1);
+  const accent = MF.orange;
+  const lang = tweaks.lang;
+
+  // auto-fit
+  React.useEffect(() => {
+    const onResize = () => {
+      const sx = window.innerWidth / 1440;
+      const sy = window.innerHeight / 900;
+      setScale(Math.min(sx, sy, 1));
+    };
+    onResize();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  const goNext = () => setStep(s => Math.min(s + 1, 5));
+  const goBack = () => setStep(s => Math.max(s - 1, 1));
+  const onStepClick = (n) => setStep(n);
+  const nav = { onPrimary: goNext, onBack: goBack, onStepClick };
+
+  let content = null;
+  if (step === 1) content = <MF_FlowStep1 accent={accent} lang={lang} {...nav} />;
+  else if (step === 2) content = <MF_FlowStep2 accent={accent} lang={lang} {...nav} />;
+  else if (step === 3) {
+    content = tweaks.step3State === "overflow"
+      ? <MF_FlowStep3Overflow accent={accent} lang={lang} {...nav} />
+      : <MF_FlowStep3 accent={accent} lang={lang} {...nav} />;
+  } else if (step === 4) content = <MF_FlowStep4 accent={accent} lang={lang} {...nav} />;
+  else if (step === 5) {
+    if (tweaks.step5State === "loading") content = <MF_FlowStep5Loading accent={accent} lang={lang} {...nav} />;
+    else if (tweaks.step5State === "done") content = <MF_FlowStep5Done accent={accent} lang={lang} {...nav} />;
+    else content = <MF_FlowStep5 accent={accent} lang={lang} {...nav} />;
+  }
+
+  return (
+    <>
+      <div className="stage">
+        <div className="frame" style={{ transform: `scale(${scale})` }}>
+          {content}
+        </div>
+      </div>
+      <TweaksPanel title="Tweaks">
+        <TweakSection title="Idioma">
+          <TweakRadio
+            value={tweaks.lang}
+            onChange={(v) => setTweak("lang", v)}
+            options={[{ value: "es", label: "ES" }, { value: "en", label: "EN" }]}
+          />
+        </TweakSection>
+        <TweakSection title="Paso 3 · Veredicto">
+          <TweakRadio
+            value={tweaks.step3State}
+            onChange={(v) => setTweak("step3State", v)}
+            options={[{ value: "ok", label: "Entra" }, { value: "overflow", label: "No entra" }]}
+          />
+        </TweakSection>
+        <TweakSection title="Paso 5 · Estado">
+          <TweakRadio
+            value={tweaks.step5State}
+            onChange={(v) => setTweak("step5State", v)}
+            options={[
+              { value: "ready", label: "Listo" },
+              { value: "loading", label: "Cargando" },
+              { value: "done", label: "Hecho" },
+            ]}
+          />
+        </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
